@@ -1,0 +1,57 @@
+package com.flightbooking.controller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.flightbooking.dto.ResponseStructure;
+import com.flightbooking.entity.Passenger;
+import com.flightbooking.service.PassengerService;
+
+@RestController
+@RequestMapping("/passenger")
+public class PassengerController {
+
+	@Autowired
+	private PassengerService passengerService;
+	
+	@PostMapping
+	public ResponseEntity<ResponseStructure<Passenger>> savePassenger(@RequestBody Passenger passenger){
+		return passengerService.savePassenger(passenger);
+	}
+	
+	@GetMapping
+	public ResponseEntity<ResponseStructure<List<Passenger>>> getAllPassenger(){
+		return passengerService.getAllPassenger();
+	}
+	
+	@GetMapping("/{id}")
+	public ResponseEntity<ResponseStructure<Passenger>> getPassengerById(@PathVariable Integer id){
+		return passengerService.getPassengerById(id);
+	}
+	
+	@PutMapping
+	public ResponseEntity<ResponseStructure<Passenger>> updatePassenger(@RequestBody Passenger passenger){
+		return passengerService.updatePassenger(passenger);
+	}
+	
+	@GetMapping("/getByCN/{contactNumber}")
+	public ResponseEntity<ResponseStructure<List<Passenger>>> getPassengerByContactNumber(@PathVariable long contactNumber){
+		return passengerService.getPassengerByContactNumber(contactNumber);
+	}
+	
+	@GetMapping("/pagesort/{pageNumber}/{pageSize}/{field}")
+	public ResponseEntity<ResponseStructure<Page<Passenger>>> getPassengerByPageAndSort(@PathVariable Integer pageNumber,@PathVariable Integer pageSize,@PathVariable String field){
+		return passengerService.getPassengerByPageAndSort(pageNumber, pageSize, field);
+	}
+	
+}
